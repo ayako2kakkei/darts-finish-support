@@ -3,6 +3,16 @@
 (() => {
   const APP_STORE_URL = 'https://apps.apple.com/app/id6831528166';
   const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.ayako2kakkei.dartsfinish';
+  // サイトの言語 → App Store の国ストア。ペルシャ語・アムハラ語は該当するストアがないので米国。
+  const APP_STOREFRONTS = {
+    ja: 'jp', 'en-GB': 'gb', 'zh-Hans': 'sg', 'zh-Hant': 'tw', de: 'de', es: 'es', fr: 'fr', nl: 'nl', it: 'it',
+    'pt-BR': 'br', 'pt-PT': 'pt', pl: 'pl', ko: 'kr', vi: 'vn', th: 'th', sv: 'se', da: 'dk', cs: 'cz', hu: 'hu',
+    ru: 'ru', af: 'za', fi: 'fi', fil: 'ph', hi: 'in', nb: 'no', ms: 'my', tr: 'tr', ro: 'ro', sk: 'sk', ar: 'sa',
+    hr: 'hr', uk: 'ua', el: 'gr', id: 'id', he: 'il', sl: 'si', ca: 'es', bn: 'in', ur: 'pk', ta: 'in', te: 'in',
+    kn: 'in', ml: 'in', mr: 'in', gu: 'in', pa: 'in', or: 'in', bg: 'bg', sr: 'rs', lv: 'lv', lt: 'lt', et: 'ee',
+    is: 'is', sq: 'al', mk: 'mk', be: 'by', hy: 'am', ka: 'ge', az: 'az', kk: 'kz', ky: 'kg', mn: 'mn', fa: 'us',
+    eu: 'es', gl: 'es', rm: 'ch', sw: 'ke', am: 'us', ne: 'np', si: 'lk', my: 'mm', km: 'kh', lo: 'la'
+  };
 
   // 文言がない言語は en-GB を使う。
   const copy = {
@@ -1767,10 +1777,13 @@
       const src = `img/settings/${locale === 'ja' ? 'ja' : 'en'}-dark.webp`;
       if (img.getAttribute('src') !== src) img.setAttribute('src', src);
     });
-    // ストアのページは、見ている言語で開く（App Store は l=、Google Play は hl=）。
-    const appleLang = { 'zh-Hans': 'zh-Hans-CN', 'zh-Hant': 'zh-Hant-TW', 'pt-BR': 'pt-BR', 'pt-PT': 'pt-PT' }[locale] || locale.split('-')[0];
+    // ストアのページは、見ている言語で開く。
+    // App Store は国のストア（/jp/ など）で言語が決まる。国なしの URL は米国ストアになり、l= を付けても英語のまま（2026-12-03 実測）。
+    // そのため言語ごとに国ストアを選び、その国で使える言語なら l= で指定する（使えない言語は Apple がその国の既定言語で表示する）。
+    const storefront = APP_STOREFRONTS[locale] || 'us';
+    const appleLang = { 'zh-Hans': 'zh-Hans-CN', 'zh-Hant': 'zh-Hant-TW' }[locale] || locale;
     const googleLang = { 'zh-Hans': 'zh-CN', 'zh-Hant': 'zh-TW', nb: 'no' }[locale] || locale;
-    document.querySelectorAll('[data-store="app-store"]').forEach(link => { link.href = `${APP_STORE_URL}?l=${appleLang}`; });
+    document.querySelectorAll('[data-store="app-store"]').forEach(link => { link.href = `${APP_STORE_URL.replace('apps.apple.com/', `apps.apple.com/${storefront}/`)}?l=${appleLang}`; });
     document.querySelectorAll('[data-store="google-play"]').forEach(link => { link.href = `${PLAY_STORE_URL}&hl=${googleLang}`; });
 
     document.querySelectorAll('video[data-demo]').forEach(video => {
