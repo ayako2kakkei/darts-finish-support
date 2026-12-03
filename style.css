@@ -1,3 +1,4 @@
+/* .phone: スクショは枠の太さ分だけ縮めて内側に余白(padding)を取る。くっつけない（AGENTS.md 参照） */
 :root{--cjk:"Noto Sans JP";--card:#FAF6EE;--bg:#F6F1E7;--ink:#2B2620;--muted:#6B6257;--accent:#9C3D2E;--line:#E0D6C4;--surface:#FFFDF8}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--card:#24201B;--bg:#1E1B17;--ink:#EEE7DA;--muted:#B3A898;--accent:#E08A72;--line:#3A342C;--surface:#29241E}}
 :root[data-theme="dark"]{--card:#24201B;--bg:#1E1B17;--ink:#EEE7DA;--muted:#B3A898;--accent:#E08A72;--line:#3A342C;--surface:#29241E}
@@ -58,10 +59,10 @@ a.store-button:hover{opacity:.9}
 .store-big{font-size:1.2rem;font-weight:700}
 .store-button.is-disabled{background:transparent;color:var(--muted);border:2px dashed var(--line);cursor:default}
 .soon-badge{position:absolute;top:-10px;right:-8px;padding:2px 10px;border-radius:999px;background:var(--accent);color:#fff;font-size:.72rem;font-weight:700;white-space:nowrap}
-.phone{width:min(64vw,260px);aspect-ratio:600/1304;border-radius:34px;overflow:hidden;border:6px solid #1d1a16;background:#1d1a16;box-shadow:0 18px 40px #0003;flex:none}
+.phone{width:min(64vw,260px);border-radius:34px;overflow:hidden;border:6px solid #1d1a16;padding:7px;background:#1d1a16;box-shadow:0 18px 40px #0003;flex:none}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .phone{box-shadow:0 0 0 1px var(--line),0 18px 40px #0006}}
 :root[data-theme="dark"] .phone{box-shadow:0 0 0 1px var(--line),0 18px 40px #0006}
-.phone img,.phone video{display:block;width:100%;height:100%;object-fit:cover}
+.phone img,.phone video{display:block;width:100%;height:auto;aspect-ratio:600/1304;object-fit:cover;border-radius:21px}
 .phone-hero{width:min(70vw,280px)}
 /* スマホでは「キャッチコピー・アプリ名 → 画面イメージ → 説明文・ボタン」の順にして、ファーストビューに画面を入れる */
 @media(max-width:899px){
