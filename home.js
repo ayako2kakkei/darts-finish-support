@@ -3,6 +3,8 @@
 (() => {
   const APP_STORE_URL = 'https://apps.apple.com/app/id6831528166';
   const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.ayako2kakkei.dartsfinish';
+  const APPLE_BADGES = new Set(['ar', 'bg', 'ca', 'cs', 'da', 'de', 'el', 'en-GB', 'es', 'et', 'fi', 'fr', 'he', 'hu', 'id', 'it', 'ja', 'ko', 'lt', 'lv', 'ms', 'nb', 'nl', 'pl', 'pt-BR', 'pt-PT', 'ro', 'ru', 'sk', 'sl', 'sv', 'th', 'tr', 'vi', 'zh-Hans', 'zh-Hant']);
+  const GOOGLE_BADGES = new Set(['af', 'am', 'ar', 'az', 'be', 'bg', 'bn', 'ca', 'cs', 'da', 'de', 'el', 'en-GB', 'es', 'et', 'eu', 'fa', 'fi', 'fil', 'fr', 'gl', 'gu', 'he', 'hi', 'hr', 'hu', 'hy', 'id', 'is', 'it', 'ja', 'ka', 'kk', 'km', 'kn', 'ko', 'ky', 'lo', 'lt', 'lv', 'mk', 'ml', 'mn', 'mr', 'ms', 'my', 'nb', 'ne', 'nl', 'pa', 'pl', 'pt-BR', 'pt-PT', 'ro', 'ru', 'si', 'sk', 'sl', 'sq', 'sr', 'sv', 'sw', 'ta', 'te', 'th', 'tr', 'uk', 'ur', 'vi', 'zh-Hans', 'zh-Hant']);
   // サイトの言語 → App Store の国ストア。ペルシャ語・アムハラ語は該当するストアがないので米国。
   const APP_STOREFRONTS = {
     ja: 'jp', 'en-GB': 'gb', 'zh-Hans': 'sg', 'zh-Hant': 'tw', de: 'de', es: 'es', fr: 'fr', nl: 'nl', it: 'it',
@@ -1785,6 +1787,11 @@
     const googleLang = { 'zh-Hans': 'zh-CN', 'zh-Hant': 'zh-TW', nb: 'no' }[locale] || locale;
     document.querySelectorAll('[data-store="app-store"]').forEach(link => { link.href = `${APP_STORE_URL.replace('apps.apple.com/', `apps.apple.com/${storefront}/`)}?l=${appleLang}`; });
     document.querySelectorAll('[data-store="google-play"]').forEach(link => { link.href = `${PLAY_STORE_URL}&hl=${googleLang}`; });
+    // 公式バッジは各社が用意している言語だけある（img/badges/README.md）。ない言語は英語のバッジ。
+    const appleBadge = APPLE_BADGES.has(locale) ? locale : 'en-GB';
+    const googleBadge = GOOGLE_BADGES.has(locale) ? locale : 'en-GB';
+    document.querySelectorAll('img[data-badge="apple"]').forEach(img => { img.src = `img/badges/apple/${appleBadge}.svg`; });
+    document.querySelectorAll('img[data-badge="google"]').forEach(img => { img.src = `img/badges/google/${googleBadge}.png`; });
 
     document.querySelectorAll('video[data-demo]').forEach(video => {
       const videoLocale = videos[locale] ? locale : 'en';
