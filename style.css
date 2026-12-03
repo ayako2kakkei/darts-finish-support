@@ -1,3 +1,4 @@
+/* .phone: スクショは枠の太さ分だけ縮めて内側に余白(padding)を取る。くっつけない（AGENTS.md 参照） */
 :root{--cjk:"Noto Sans JP";--card:#FAF6EE;--bg:#F6F1E7;--ink:#2B2620;--muted:#6B6257;--accent:#9C3D2E;--line:#E0D6C4;--surface:#FFFDF8}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--card:#24201B;--bg:#1E1B17;--ink:#EEE7DA;--muted:#B3A898;--accent:#E08A72;--line:#3A342C;--surface:#29241E}}
 :root[data-theme="dark"]{--card:#24201B;--bg:#1E1B17;--ink:#EEE7DA;--muted:#B3A898;--accent:#E08A72;--line:#3A342C;--surface:#29241E}
