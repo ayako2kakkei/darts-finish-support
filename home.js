@@ -1741,7 +1741,8 @@
   // 言語ごとのスクリーンショット（img/<フォルダ>/0N.webp）。ないものは英語版を使う。
   const shotFolders = new Set(['ar', 'bn', 'ca', 'cs', 'da', 'de', 'el', 'es', 'fi', 'fr', 'gu', 'he', 'hi', 'hr', 'hu', 'id', 'it', 'ja', 'kn', 'ko', 'ml', 'mr', 'ms', 'nb', 'nl', 'or', 'pa', 'pl', 'pt-BR', 'pt-PT', 'ro', 'ru', 'sk', 'sl', 'sv', 'ta', 'te', 'th', 'tr', 'uk', 'ur', 'vi', 'zh-Hans', 'zh-Hant']);
   // 「覚える」のお手本再生の動画（video/<名前>.mp4）。日本語以外は英語版を使う。
-  const videos = { ja: 'ja-learn', en: 'en-learn' };
+  // 最新UIの再生アニメ（ループ動画）がある言語。ほかの言語は静止画。
+  const videos = { ja: 'ja-demo-1204', 'en-GB': 'en-demo-1204' };
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -1802,19 +1803,21 @@
     });
 
     document.querySelectorAll('video[data-demo]').forEach(video => {
-      const videoLocale = videos[locale] ? locale : 'en';
-      const name = videos[videoLocale];
-      // 動きを減らす設定のときは、その言語の静止画だけを見せる。
-      const posterFolder = reduceMotion.matches ? folder : videoLocale;
-      video.poster = `img/${posterFolder}/${video.dataset.poster}.webp?v=20261204`;
-      if (!reduceMotion.matches) {
+      const name = videos[locale];
+      const still = video.parentElement.querySelector('img[data-shot]');
+      // 動画がない言語と、動きを減らす設定のときは静止画だけを見せる。
+      if (name && !reduceMotion.matches) {
         const src = `video/${name}.mp4`;
+        video.hidden = false;
+        if (still) still.hidden = true;
         if (video.getAttribute('src') !== src) {
           video.setAttribute('src', src);
           video.load();
           video.play().catch(() => {});
         }
       } else {
+        video.hidden = true;
+        if (still) still.hidden = false;
         video.removeAttribute('src');
         video.load();
       }
