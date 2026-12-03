@@ -1753,7 +1753,8 @@
       const value = text[node.dataset.tLabel] ?? copy['en-GB'][node.dataset.tLabel];
       if (value != null) node.setAttribute('aria-label', value);
     });
-    const rules = ruleList[locale] || ruleList['en-GB'];
+    // 「Separate Bull · JAPAN Master Out」（3番目）は日本の大会向けなので、日本語ページだけに出す。
+    const rules = (ruleList[locale] || ruleList['en-GB']).filter((_, i) => locale === 'ja' || i !== 2);
     document.querySelectorAll('[data-rule-list]').forEach(list => {
       list.replaceChildren(...rules.map(([name, note]) => {
         const item = document.createElement('li');
