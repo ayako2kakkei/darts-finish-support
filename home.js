@@ -1772,12 +1772,12 @@
     });
     const folder = shotFolders.has(locale) ? locale : 'en';
     document.querySelectorAll('img[data-shot]').forEach(img => {
-      const src = `img/${folder}/${img.dataset.shot}.webp`;
+      const src = `img/${folder}/${img.dataset.shot}.webp?v=20261204`;
       if (img.getAttribute('src') !== src) img.setAttribute('src', src);
     });
     // 表示設定の画面（ダークモード・ボード配色）は日本語版と英語版だけ。
     document.querySelectorAll('img[data-settings]').forEach(img => {
-      const src = `img/settings/${locale === 'ja' ? 'ja' : 'en'}-dark.webp`;
+      const src = `img/settings/${locale === 'ja' ? 'ja' : 'en'}-dark.webp?v=20261204`;
       if (img.getAttribute('src') !== src) img.setAttribute('src', src);
     });
     // ストアのページは、見ている言語で開く。
@@ -1799,7 +1799,7 @@
       const name = videos[videoLocale];
       // 動きを減らす設定のときは、その言語の静止画だけを見せる。
       const posterFolder = reduceMotion.matches ? folder : videoLocale;
-      video.poster = `img/${posterFolder}/${video.dataset.poster}.webp`;
+      video.poster = `img/${posterFolder}/${video.dataset.poster}.webp?v=20261204`;
       if (!reduceMotion.matches) {
         const src = `video/${name}.mp4`;
         if (video.getAttribute('src') !== src) {
