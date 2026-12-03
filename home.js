@@ -5,6 +5,8 @@
   const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.ayako2kakkei.dartsfinish';
   const APPLE_BADGES = new Set(['ar', 'bg', 'ca', 'cs', 'da', 'de', 'el', 'en-GB', 'es', 'et', 'fi', 'fr', 'he', 'hu', 'id', 'it', 'ja', 'ko', 'lt', 'lv', 'ms', 'nb', 'nl', 'pl', 'pt-BR', 'pt-PT', 'ro', 'ru', 'sk', 'sl', 'sv', 'th', 'tr', 'vi', 'zh-Hans', 'zh-Hant']);
   const GOOGLE_BADGES = new Set(['af', 'am', 'ar', 'az', 'be', 'bg', 'bn', 'ca', 'cs', 'da', 'de', 'el', 'en-GB', 'es', 'et', 'eu', 'fa', 'fi', 'fil', 'fr', 'gl', 'gu', 'he', 'hi', 'hr', 'hu', 'hy', 'id', 'is', 'it', 'ja', 'ka', 'kk', 'km', 'kn', 'ko', 'ky', 'lo', 'lt', 'lv', 'mk', 'ml', 'mn', 'mr', 'ms', 'my', 'nb', 'ne', 'nl', 'pa', 'pl', 'pt-BR', 'pt-PT', 'ro', 'ru', 'si', 'sk', 'sl', 'sq', 'sr', 'sv', 'sw', 'ta', 'te', 'th', 'tr', 'uk', 'ur', 'vi', 'zh-Hans', 'zh-Hant']);
+  // Google のバッジ画像は透明な余白の大きさが言語ごとに違う（上下・左右・見える高さ）。見える高さを App Store に揃えるため、画像ごとの値を持つ。
+  const GOOGLE_BADGE_BOX = {'af':[29,0,192],'am':[29,0,192],'ar':[41,41,168],'az':[41,41,168],'be':[41,41,168],'bg':[29,0,192],'bn':[41,41,168],'ca':[29,0,192],'cs':[29,0,192],'da':[29,0,192],'de':[29,0,192],'el':[29,0,192],'en-GB':[41,41,168],'es':[29,0,192],'et':[29,0,192],'eu':[41,41,168],'fa':[41,41,168],'fi':[29,0,192],'fil':[29,0,192],'fr':[29,0,192],'gl':[41,41,168],'gu':[41,41,168],'he':[41,41,168],'hi':[29,0,192],'hr':[29,0,192],'hu':[29,0,192],'hy':[41,41,168],'id':[29,0,192],'is':[41,41,168],'it':[29,0,192],'ja':[29,0,192],'ka':[41,41,168],'kk':[41,41,168],'km':[41,41,168],'kn':[41,41,168],'ko':[29,0,192],'ky':[41,41,168],'lo':[41,41,168],'lt':[29,0,192],'lv':[29,0,192],'mk':[41,41,168],'ml':[41,41,168],'mn':[41,41,168],'mr':[41,41,168],'ms':[29,0,192],'my':[41,41,168],'nb':[29,0,192],'ne':[41,41,168],'nl':[29,0,192],'pa':[41,41,168],'pl':[29,0,192],'pt-BR':[29,0,192],'pt-PT':[29,0,192],'ro':[29,0,192],'ru':[29,0,192],'si':[41,41,168],'sk':[29,0,192],'sl':[29,0,192],'sq':[41,41,168],'sr':[29,0,192],'sv':[29,0,192],'sw':[29,0,192],'ta':[41,41,168],'te':[41,41,168],'th':[29,0,192],'tr':[29,0,192],'uk':[29,0,192],'ur':[41,41,168],'vi':[29,0,192],'zh-Hans':[29,0,192],'zh-Hant':[29,0,192]};
   // サイトの言語 → App Store の国ストア。ペルシャ語・アムハラ語は該当するストアがないので米国。
   const APP_STOREFRONTS = {
     ja: 'jp', 'en-GB': 'gb', 'zh-Hans': 'sg', 'zh-Hant': 'tw', de: 'de', es: 'es', fr: 'fr', nl: 'nl', it: 'it',
@@ -1792,7 +1794,12 @@
     const appleBadge = APPLE_BADGES.has(locale) ? locale : 'en-GB';
     const googleBadge = GOOGLE_BADGES.has(locale) ? locale : 'en-GB';
     document.querySelectorAll('img[data-badge="apple"]').forEach(img => { img.src = `img/badges/apple/${appleBadge}.svg`; });
-    document.querySelectorAll('img[data-badge="google"]').forEach(img => { img.src = `img/badges/google/${googleBadge}.png`; });
+    document.querySelectorAll('img[data-badge="google"]').forEach(img => { img.src = `img/badges/google/${googleBadge}.png`;
+      const [py, px, vis] = GOOGLE_BADGE_BOX[googleBadge];
+      img.style.setProperty('--py', py);
+      img.style.setProperty('--px', px);
+      img.style.setProperty('--vis', vis);
+    });
 
     document.querySelectorAll('video[data-demo]').forEach(video => {
       const videoLocale = videos[locale] ? locale : 'en';

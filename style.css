@@ -124,7 +124,7 @@ a.store-button:hover{opacity:.9}
 .store-badges{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px}
 .store-badge{display:inline-block;line-height:0;--badge-h:54px}
 .store-badge img{display:block;width:auto;height:var(--badge-h)}
-.store-badge .badge-google{height:calc(var(--badge-h)*250/168);margin:calc(var(--badge-h)*-41/168)}
+.store-badge .badge-google{--py:41;--px:41;--vis:168;height:calc(var(--badge-h)*250/var(--vis));margin:calc(var(--badge-h)*var(--py)/var(--vis)*-1) calc(var(--badge-h)*var(--px)/var(--vis)*-1)}
 a.store-badge:hover{opacity:.85}
 @media(max-width:480px){.store-badge{--badge-h:44px}}
 @media(prefers-reduced-motion:reduce){a.store-badge:hover{opacity:1}}
