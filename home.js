@@ -1767,8 +1767,11 @@
       const src = `img/settings/${locale === 'ja' ? 'ja' : 'en'}-dark.webp`;
       if (img.getAttribute('src') !== src) img.setAttribute('src', src);
     });
-    document.querySelectorAll('[data-store="app-store"]').forEach(link => { link.href = APP_STORE_URL; });
-    document.querySelectorAll('[data-store="google-play"]').forEach(link => { link.href = PLAY_STORE_URL; });
+    // ストアのページは、見ている言語で開く（App Store は l=、Google Play は hl=）。
+    const appleLang = { 'zh-Hans': 'zh-Hans-CN', 'zh-Hant': 'zh-Hant-TW', 'pt-BR': 'pt-BR', 'pt-PT': 'pt-PT' }[locale] || locale.split('-')[0];
+    const googleLang = { 'zh-Hans': 'zh-CN', 'zh-Hant': 'zh-TW', nb: 'no' }[locale] || locale;
+    document.querySelectorAll('[data-store="app-store"]').forEach(link => { link.href = `${APP_STORE_URL}?l=${appleLang}`; });
+    document.querySelectorAll('[data-store="google-play"]').forEach(link => { link.href = `${PLAY_STORE_URL}&hl=${googleLang}`; });
 
     document.querySelectorAll('video[data-demo]').forEach(video => {
       const videoLocale = videos[locale] ? locale : 'en';
