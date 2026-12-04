@@ -1744,6 +1744,83 @@
   // スクショと同じく、shotFolders にない言語は英語版を使う。
   const demoVideo = locale => `${shotFolders.has(locale) ? locale : 'en'}-demo-1204`;
 
+  // トップのストアボタンの下に出す「無料で使えます」。アプリの「アプリを応援する」説明文（tip.note）の最初の一文から流用。
+  const FREE_NOTE = {
+    ja: "無料で使えます",
+    "en-GB": "This app is free to use.",
+    "zh-Hans": "本应用可免费使用。",
+    "zh-Hant": "本 App 可免費使用。",
+    de: "Die App ist kostenlos.",
+    es: "La app es gratuita.",
+    fr: "L’application est gratuite.",
+    nl: "De app is gratis.",
+    it: "L’app è gratuita.",
+    "pt-BR": "O app é gratuito.",
+    "pt-PT": "A aplicação é gratuita.",
+    pl: "Aplikacja jest bezpłatna.",
+    ko: "무료로 사용할 수 있습니다.",
+    vi: "Ứng dụng miễn phí.",
+    th: "แอปนี้ใช้งานได้ฟรี",
+    sv: "Appen är gratis att använda.",
+    da: "Appen er gratis at bruge.",
+    cs: "Aplikace je zdarma.",
+    hu: "Az alkalmazás ingyenes.",
+    ru: "Приложением можно пользоваться бесплатно.",
+    af: "Hierdie toepassing is gratis om te gebruik.",
+    fi: "Sovellusta voi käyttää ilmaiseksi.",
+    fil: "Libre ang app na ito.",
+    hi: "इस ऐप का इस्तेमाल मुफ़्त है।",
+    nb: "Appen er gratis å bruke.",
+    ms: "Aplikasi ini percuma.",
+    tr: "Bu uygulama ücretsizdir.",
+    ro: "Această aplicație este gratuită.",
+    sk: "Aplikácia je zadarmo.",
+    ar: "هذا التطبيق مجاني.",
+    hr: "Aplikacija je besplatna.",
+    uk: "Застосунок безкоштовний.",
+    el: "Η εφαρμογή είναι δωρεάν.",
+    id: "Aplikasi ini gratis digunakan.",
+    he: "האפליקציה חינמית.",
+    sl: "Aplikacija je brezplačna.",
+    ca: "Aquesta aplicació és gratuïta.",
+    bn: "এই অ্যাপ ব্যবহার করা বিনামূল্যে।",
+    ur: "یہ ایپ مفت ہے۔",
+    ta: "இந்த ஆப்பை இலவசமாகப் பயன்படுத்தலாம்.",
+    te: "ఈ యాప్‌ను ఉచితంగా ఉపయోగించవచ్చు.",
+    kn: "ಈ ಆ್ಯಪ್ ಉಚಿತವಾಗಿ ಬಳಸಬಹುದು.",
+    ml: "ഈ ആപ്പ് സൗജന്യമായി ഉപയോഗിക്കാം.",
+    mr: "हे अ‍ॅप मोफत वापरता येतं.",
+    gu: "આ એપ વાપરવા માટે મફત છે.",
+    pa: "ਇਹ ਐਪ ਵਰਤਣ ਲਈ ਮੁਫ਼ਤ ਹੈ।",
+    or: "ଏହି ଆପ୍ ବ୍ୟବହାର କରିବା ମାଗଣା।",
+    bg: "Приложението е безплатно.",
+    sr: "Апликација је бесплатна.",
+    lv: "Šo lietotni var lietot bez maksas.",
+    lt: "Šia programėle galima naudotis nemokamai.",
+    et: "Selle rakenduse kasutamine on tasuta.",
+    is: "Appið er ókeypis.",
+    sq: "Ky aplikacion përdoret falas.",
+    mk: "Апликацијата е бесплатна.",
+    be: "Гэтая праграма бясплатная.",
+    hy: "Հավելվածն անվճար է։",
+    ka: "აპის გამოყენება უფასოა.",
+    az: "Bu tətbiqdən istifadə pulsuzdur.",
+    kk: "Бұл қолданба тегін.",
+    ky: "Бул колдонмо акысыз.",
+    mn: "Энэ аппыг үнэгүй ашиглаж болно.",
+    fa: "استفاده از این برنامه رایگان است.",
+    eu: "Aplikazioa doakoa da.",
+    gl: "Esta aplicación é gratuíta.",
+    rm: "Questa app è gratuita.",
+    sw: "Programu hii ni bure kutumia.",
+    am: "ይህን መተግበሪያ በነጻ መጠቀም ይችላሉ።",
+    ne: "यो एप निःशुल्क छ।",
+    si: "මෙම යෙදුම නොමිලේ භාවිත කළ හැක.",
+    my: "ဤအက်ပ်ကို အခမဲ့ သုံးနိုင်ပါသည်။",
+    km: "កម្មវិធីនេះប្រើដោយឥតគិតថ្លៃ។",
+    lo: "ແອັບນີ້ໃຊ້ໄດ້ຟຣີ."
+  };
+
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   function apply(locale) {
@@ -1791,6 +1868,7 @@
     const googleLang = { 'zh-Hans': 'zh-CN', 'zh-Hant': 'zh-TW', nb: 'no' }[locale] || locale;
     document.querySelectorAll('[data-store="app-store"]').forEach(link => { link.href = `${APP_STORE_URL.replace('apps.apple.com/', `apps.apple.com/${storefront}/`)}?l=${appleLang}`; });
     document.querySelectorAll('[data-store="google-play"]').forEach(link => { link.href = `${PLAY_STORE_URL}&hl=${googleLang}`; });
+    document.querySelectorAll('[data-free]').forEach(node => { node.textContent = FREE_NOTE[locale] || FREE_NOTE['en-GB']; });
     // 公式バッジは各社が用意している言語だけある（img/badges/README.md）。ない言語は英語のバッジ。
     // 画像を差し替えたら BADGE_V を上げる（サーバーは画像を7日キャッシュさせるので、URL を変えないと古い画像が出続ける）。
     const BADGE_V = '20261204-10';

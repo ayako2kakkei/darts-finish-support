@@ -74,6 +74,7 @@ a.store-button:hover{opacity:.9}
   .lp .hero .store-name{order:4}
   .lp .hero .home-summary{order:5;max-width:560px}
   .lp .hero .store-buttons{order:6}
+  .lp .hero .store-free{order:7}
   .phone-hero{width:min(60vw,250px,calc((100svh - 230px) * 600 / 1304))}
 }
 .lp .features{padding:48px 20px 8px}
@@ -121,6 +122,7 @@ a.store-button:hover{opacity:.9}
 
 .theme-toggle{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;padding:0;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer}.theme-toggle:hover{color:var(--accent);border-color:var(--accent)}.theme-toggle svg{width:20px;height:20px}.theme-toggle .icon-moon,.theme-toggle[data-mode="dark"] .icon-sun{display:none}.theme-toggle[data-mode="dark"] .icon-moon{display:inline-flex}.theme-toggle .icon-sun{display:inline-flex}.desktop-nav .theme-toggle{margin-left:4px}.mobile-menu .theme-toggle{margin-top:14px}
 /* ストアの公式バッジ。画像は改変しない。Google Play の PNG は四辺に透明な余白（250px 中 41px）があるので、見える高さを App Store に揃えて余白ぶん外へはみ出させる */
+.lp .hero .store-free{margin:10px 0 0}
 .store-badges{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px}
 .store-badge{position:relative;display:block;flex:none;width:var(--bw);height:var(--bh);border:1px solid #a6a6a6;border-radius:var(--br);background:#000;overflow:hidden;line-height:0;--bw:148px;--bh:44px;--br:10px}
 /* CSS のボタン（黒い角丸の枠）の上に公式バッジの画像を置く。画像は伸縮せず、元の縦横比のまま拡大・縮小する。App Store の SVG は灰色の縁を黒に塗ってあり、Google の PNG は縁を枠の外へはみ出させて（トリミングして）見せない。Google の位置と大きさは home.js が画像ごとに計算する */
