@@ -1794,24 +1794,20 @@
     // 公式バッジは各社が用意している言語だけある（img/badges/README.md）。ない言語は英語のバッジ。
     const appleBadge = APPLE_BADGES.has(locale) ? locale : 'en-GB';
     const googleBadge = GOOGLE_BADGES.has(locale) ? locale : 'en-GB';
-    // 画像の見える範囲（透明な余白を除いた部分）を枠いっぱいに広げ、さらに縁を CUT だけトリミングして表示する。
-    const CUT = 0.03;
-    const place = (img, px, py, vw, vh) => {
-      const iw = 1 / (vw * (1 - 2 * CUT));
-      const ih = 1 / (vh * (1 - 2 * CUT));
-      img.style.setProperty('--iw', `${iw * 100}%`);
-      img.style.setProperty('--ih', `${ih * 100}%`);
-      img.style.setProperty('--il', `${-(px + CUT * vw) * iw * 100}%`);
-      img.style.setProperty('--it', `${-(py + CUT * vh) * ih * 100}%`);
-    };
+    // CSS のボタンの上に画像を重ねる。縦横比は変えず、見える範囲（透明な余白を除いた部分）が枠の高さいっぱいになるよう拡大し、
+    // Google の画像は縁を CUT だけ枠の外へはみ出させて（トリミングして）バッジ自身の縁と角を見せない。
+    const CUT = 0.035;
     document.querySelectorAll('img[data-badge="apple"]').forEach(img => {
       img.src = `img/badges/apple/${appleBadge}.svg`;
-      place(img, 0, 0, 1, 1);
     });
     document.querySelectorAll('img[data-badge="google"]').forEach(img => {
       img.src = `img/badges/google/${googleBadge}.png`;
       const [py, px, vis] = GOOGLE_BADGE_BOX[googleBadge];
-      place(img, px / 646, py / 250, (646 - 2 * px) / 646, vis / 250);
+      const vw = (646 - 2 * px) / 646;
+      const vh = vis / 250;
+      img.style.setProperty('--ih', `${100 / (vh * (1 - 2 * CUT))}%`);
+      img.style.setProperty('--tx', `${-(px / 646 + CUT * vw) * 100}%`);
+      img.style.setProperty('--ty', `${-(py / 250 + CUT * vh) * 100}%`);
     });
 
     document.querySelectorAll('video[data-demo]').forEach(video => {
