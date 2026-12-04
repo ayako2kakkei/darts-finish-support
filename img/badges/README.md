@@ -20,3 +20,7 @@
 - あり（71）: af am ar az be bg bn ca cs da de el en-GB es et eu fa fi fil fr gl gu he hi hr hu hy id is it ja ka kk km kn ko ky lo lt lv mk ml mn mr ms my nb ne nl pa pl pt-BR pt-PT ro ru si sk sl sq sr sv sw ta te th tr uk ur vi zh-Hans zh-Hant
 - なし（英語版を表示）: or rm
 - ガイドライン: https://partnermarketinghub.withgoogle.com/brands/google-play/visual-identity/badge-guidelines/ （他ストアのバッジと同じ大きさ以上、改変しない）
+
+## 加工について（2026-12-04）
+
+ユーザー指示で、2つのバッジを同じ大きさ・同じ角丸にそろえるため、**画像を枠に合わせて伸縮・トリミングしている**（各社のガイドラインの「改変しない」からは外れる。ストアから修正を求められたら、`style.css` の `.store-badge` と `home.js` の `place()` を外して元の表示に戻す）。App Store の SVG には `preserveAspectRatio="none"` を足してある（元のファイルは git の履歴にある）。

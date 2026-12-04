@@ -1794,12 +1794,24 @@
     // 公式バッジは各社が用意している言語だけある（img/badges/README.md）。ない言語は英語のバッジ。
     const appleBadge = APPLE_BADGES.has(locale) ? locale : 'en-GB';
     const googleBadge = GOOGLE_BADGES.has(locale) ? locale : 'en-GB';
-    document.querySelectorAll('img[data-badge="apple"]').forEach(img => { img.src = `img/badges/apple/${appleBadge}.svg`; });
-    document.querySelectorAll('img[data-badge="google"]').forEach(img => { img.src = `img/badges/google/${googleBadge}.png`;
+    // 画像の見える範囲（透明な余白を除いた部分）を枠いっぱいに広げ、さらに縁を CUT だけトリミングして表示する。
+    const CUT = 0.03;
+    const place = (img, px, py, vw, vh) => {
+      const iw = 1 / (vw * (1 - 2 * CUT));
+      const ih = 1 / (vh * (1 - 2 * CUT));
+      img.style.setProperty('--iw', `${iw * 100}%`);
+      img.style.setProperty('--ih', `${ih * 100}%`);
+      img.style.setProperty('--il', `${-(px + CUT * vw) * iw * 100}%`);
+      img.style.setProperty('--it', `${-(py + CUT * vh) * ih * 100}%`);
+    };
+    document.querySelectorAll('img[data-badge="apple"]').forEach(img => {
+      img.src = `img/badges/apple/${appleBadge}.svg`;
+      place(img, 0, 0, 1, 1);
+    });
+    document.querySelectorAll('img[data-badge="google"]').forEach(img => {
+      img.src = `img/badges/google/${googleBadge}.png`;
       const [py, px, vis] = GOOGLE_BADGE_BOX[googleBadge];
-      img.style.setProperty('--py', py);
-      img.style.setProperty('--px', px);
-      img.style.setProperty('--vis', vis);
+      place(img, px / 646, py / 250, (646 - 2 * px) / 646, vis / 250);
     });
 
     document.querySelectorAll('video[data-demo]').forEach(video => {
