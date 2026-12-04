@@ -1792,16 +1792,18 @@
     document.querySelectorAll('[data-store="app-store"]').forEach(link => { link.href = `${APP_STORE_URL.replace('apps.apple.com/', `apps.apple.com/${storefront}/`)}?l=${appleLang}`; });
     document.querySelectorAll('[data-store="google-play"]').forEach(link => { link.href = `${PLAY_STORE_URL}&hl=${googleLang}`; });
     // 公式バッジは各社が用意している言語だけある（img/badges/README.md）。ない言語は英語のバッジ。
+    // 画像を差し替えたら BADGE_V を上げる（サーバーは画像を7日キャッシュさせるので、URL を変えないと古い画像が出続ける）。
+    const BADGE_V = '20261204-10';
     const appleBadge = APPLE_BADGES.has(locale) ? locale : 'en-GB';
     const googleBadge = GOOGLE_BADGES.has(locale) ? locale : 'en-GB';
     // CSS のボタンの上に画像を重ねる。縦横比は変えず、見える範囲（透明な余白を除いた部分）が枠の高さいっぱいになるよう拡大し、
     // Google の画像は縁を CUT だけ枠の外へはみ出させて（トリミングして）バッジ自身の縁と角を見せない。
     const CUT = 0.035;
     document.querySelectorAll('img[data-badge="apple"]').forEach(img => {
-      img.src = `img/badges/apple/${appleBadge}.svg`;
+      img.src = `img/badges/apple/${appleBadge}.svg?v=${BADGE_V}`;
     });
     document.querySelectorAll('img[data-badge="google"]').forEach(img => {
-      img.src = `img/badges/google/${googleBadge}.png`;
+      img.src = `img/badges/google/${googleBadge}.png?v=${BADGE_V}`;
       const [py, px, vis] = GOOGLE_BADGE_BOX[googleBadge];
       const vw = (646 - 2 * px) / 646;
       const vh = vis / 250;
