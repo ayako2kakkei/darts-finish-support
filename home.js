@@ -1880,9 +1880,8 @@
     document.querySelectorAll('img[data-badge="google"]').forEach(img => {
       img.src = `img/badges/google/${googleBadge}.png?v=${BADGE_V}`;
       // 透明な余白を除いた公式バッジを、縁ごとボタンの中央に収める。
-      const [, px, visibleHeight] = GOOGLE_BADGE_BOX[googleBadge];
+      const [, px] = GOOGLE_BADGE_BOX[googleBadge];
       const visibleWidth = 646 - 2 * px;
-      img.style.setProperty('--google-height', `${250 / visibleHeight * 100}%`);
       img.style.setProperty('--google-width', `${646 / visibleWidth * 100}%`);
     });
 

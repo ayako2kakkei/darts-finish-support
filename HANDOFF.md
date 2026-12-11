@@ -99,3 +99,9 @@
 - 公式 PNG の枠を表示し、透明余白だけを除いて中央に配置。#75 の拡大による文字の右詰まりを解消。
 - サイト検査（76ページ、73ロケール）、JS 構文、差分チェック成功。Chrome の390px表示領域で公式画像と修正後のCSSを組み合わせ、左右の余白と一重の枠を目視確認。
 - 作業ブランチは codex/issue-77-play-badge-fit、worktree は /private/tmp/darts-issue-77。次は CI 成功後にマージし、home.js・style.css・index.html を公開して配信内容を照合する。
+
+## 2026-12-12 ストアバッジの横幅と角丸（#79）
+
+- 両方の表示幅をスマホ132px、デスクトップ148pxに揃え、App Store の角丸を Google Play の公式バッジに合わせた。
+- 390px 幅の Chrome 描画で両バッジを目視。サイト検査（76ページ、73ロケール）、JS 構文、差分チェック成功。
+- 作業ブランチ codex/issue-79-match-store-badges、worktree /private/tmp/darts-issue-79。CI 後に home.js・style.css・index.html を公開して照合する。
