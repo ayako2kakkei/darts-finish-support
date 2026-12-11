@@ -124,16 +124,15 @@ a.store-button:hover{opacity:.9}
 /* ストアの公式バッジ。画像は改変しない。Google Play の PNG は四辺に透明な余白（250px 中 41px）があるので、見える高さを App Store に揃えて余白ぶん外へはみ出させる */
 .lp .hero .store-free{margin:10px 0 0}
 .store-badges{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px}
-.store-badge{position:relative;display:block;flex:none;width:var(--bw);height:var(--bh);border:1px solid #a6a6a6;border-radius:var(--br);background:#000;overflow:hidden;line-height:0;--bw:148px;--bh:44px;--br:10px}
+.store-badge{position:relative;display:block;flex:none;width:var(--bw);height:var(--bh);border:1px solid #a6a6a6;border-radius:var(--br);background:#000;overflow:hidden;line-height:0;--bw:148px;--bh:44px;--br:5px}
 .store-badge img{position:absolute;display:block;max-width:none;width:auto;height:100%;left:50%;top:50%;transform:translate(-50%,-50%)}
 /* Google Play の公式画像の枠を使い、透明な余白だけを表示領域から外す。 */
-.store-badge[data-store="google-play"]{border:0;border-radius:0;background:transparent}
+.store-badge[data-store="google-play"]{border:0;border-radius:0;background:transparent;overflow:visible}
 .store-badge .badge-google{
   width:var(--google-width,100%);
   height:auto;
-  max-height:var(--google-height,130.2083%);
-  object-fit:contain;
+  pointer-events:none;
 }
 a.store-badge:hover{opacity:.85}
-@media(max-width:480px){.store-badge{--bw:132px;--bh:39px;--br:9px}}
+@media(max-width:480px){.store-badge{--bw:132px;--bh:39px;--br:4px}}
 @media(prefers-reduced-motion:reduce){a.store-badge:hover{opacity:1}}
