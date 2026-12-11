@@ -1876,7 +1876,7 @@
     const googleBadge = GOOGLE_BADGES.has(locale) ? locale : 'en-GB';
     // CSS のボタンの上に画像を重ねる。縦横比は変えず、見える範囲（透明な余白を除いた部分）が枠の高さいっぱいになるよう拡大し、
     // Google の画像は縁を CUT だけ枠の外へはみ出させて（トリミングして）バッジ自身の縁と角を見せない。
-    const CUT = 0.035;
+    const CUT = 0.07;
     document.querySelectorAll('img[data-badge="apple"]').forEach(img => {
       img.src = `img/badges/apple/${appleBadge}.svg?v=${BADGE_V}`;
     });
