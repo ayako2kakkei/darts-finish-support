@@ -1874,21 +1874,16 @@
     const BADGE_V = '20261204-10';
     const appleBadge = APPLE_BADGES.has(locale) ? locale : 'en-GB';
     const googleBadge = GOOGLE_BADGES.has(locale) ? locale : 'en-GB';
-    // CSS のボタンの上に画像を重ねる。縦横比は変えず、見える範囲（透明な余白を除いた部分）が枠の高さいっぱいになるよう拡大し、
-    // Google の画像は縁を枠の外へはみ出させる。左右はロゴの余白を残し、上下は画像の縁が見えない量にする。
-    const CUT_X = 0.035;
-    const CUT_Y = 0.07;
     document.querySelectorAll('img[data-badge="apple"]').forEach(img => {
       img.src = `img/badges/apple/${appleBadge}.svg?v=${BADGE_V}`;
     });
     document.querySelectorAll('img[data-badge="google"]').forEach(img => {
       img.src = `img/badges/google/${googleBadge}.png?v=${BADGE_V}`;
-      const [py, px, vis] = GOOGLE_BADGE_BOX[googleBadge];
-      const vw = (646 - 2 * px) / 646;
-      const vh = vis / 250;
-      img.style.setProperty('--ih', `${100 / (vh * (1 - 2 * CUT_Y))}%`);
-      img.style.setProperty('--tx', `${-(px / 646 + CUT_X * vw) * 100}%`);
-      img.style.setProperty('--ty', `${-(py / 250 + CUT_Y * vh) * 100}%`);
+      // 透明な余白を除いた公式バッジを、縁ごとボタンの中央に収める。
+      const [, px, visibleHeight] = GOOGLE_BADGE_BOX[googleBadge];
+      const visibleWidth = 646 - 2 * px;
+      img.style.setProperty('--google-height', `${250 / visibleHeight * 100}%`);
+      img.style.setProperty('--google-width', `${646 / visibleWidth * 100}%`);
     });
 
     document.querySelectorAll('video[data-demo]').forEach(video => {

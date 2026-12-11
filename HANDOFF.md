@@ -93,3 +93,9 @@
 - アプリ内表示名は新規言語でも `Darts Finish` に統一。英語版の内容、2026年11月4日／9日の日付、連絡先、サイト計測の説明を維持。
 - 作業: `codex/47-locales-task` / `/private/tmp/darts-support/.worktree-base/.worktrees/47-locales-task`。ユーザー指定によりコミット・push は未実施。
 - 検証: `python3 scripts/check_site.py` は50ページ・47ロケールで成功、`node --check site.js` 成功。
+
+## 2026-12-12 Google Play バッジの収まり修正（#77）
+
+- 公式 PNG の枠を表示し、透明余白だけを除いて中央に配置。#75 の拡大による文字の右詰まりを解消。
+- サイト検査（76ページ、73ロケール）、JS 構文、差分チェック成功。Chrome の390px表示領域で公式画像と修正後のCSSを組み合わせ、左右の余白と一重の枠を目視確認。
+- 作業ブランチは codex/issue-77-play-badge-fit、worktree は /private/tmp/darts-issue-77。次は CI 成功後にマージし、home.js・style.css・index.html を公開して配信内容を照合する。
