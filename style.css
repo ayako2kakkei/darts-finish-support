@@ -125,9 +125,15 @@ a.store-button:hover{opacity:.9}
 .lp .hero .store-free{margin:10px 0 0}
 .store-badges{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px}
 .store-badge{position:relative;display:block;flex:none;width:var(--bw);height:var(--bh);border:1px solid #a6a6a6;border-radius:var(--br);background:#000;overflow:hidden;line-height:0;--bw:148px;--bh:44px;--br:10px}
-/* CSS のボタン（黒い角丸の枠）の上に公式バッジの画像を置く。画像は伸縮せず、元の縦横比のまま拡大・縮小する。App Store の SVG は灰色の縁を黒に塗ってあり、Google の PNG は縁を枠の外へはみ出させて（トリミングして）見せない。Google の位置と大きさは home.js が画像ごとに計算する */
-.store-badge img{position:absolute;display:block;max-width:none;width:auto;height:var(--ih,100%);left:0;top:0;transform:translate(var(--tx,0%),var(--ty,0%))}
-.store-badge .badge-apple{left:50%;--tx:-50%}
+.store-badge img{position:absolute;display:block;max-width:none;width:auto;height:100%;left:50%;top:50%;transform:translate(-50%,-50%)}
+/* Google Play の公式画像の枠を使い、透明な余白だけを表示領域から外す。 */
+.store-badge[data-store="google-play"]{border:0;border-radius:0;background:transparent}
+.store-badge .badge-google{
+  width:var(--google-width,100%);
+  height:auto;
+  max-height:var(--google-height,130.2083%);
+  object-fit:contain;
+}
 a.store-badge:hover{opacity:.85}
 @media(max-width:480px){.store-badge{--bw:132px;--bh:39px;--br:9px}}
 @media(prefers-reduced-motion:reduce){a.store-badge:hover{opacity:1}}
